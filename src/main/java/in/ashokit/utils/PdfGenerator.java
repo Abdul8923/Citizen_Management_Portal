@@ -1,9 +1,10 @@
-
 package in.ashokit.utils;
 
 import com.itextpdf.text.*;
 import com.itextpdf.text.pdf.*;
 import in.ashokit.entity.CitizenEntity;
+import in.ashokit.service.EmailService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.io.ByteArrayOutputStream;
@@ -13,6 +14,8 @@ import java.util.List;
 
 @Component
 public class PdfGenerator {
+    @Autowired
+    private EmailService emailService;
 
     private static final BaseColor NAVY =
             new BaseColor(24, 52, 92);
@@ -271,5 +274,20 @@ public class PdfGenerator {
 
     private String formatDate(LocalDate date) {
         return date == null ? "-" : date.format(DATE_FORMAT);
+    }
+    /////////////////////////
+    // generateAndSendPdf
+    public void generateAndSendPdf(List<CitizenEntity> citizens, String email)
+            throws Exception {
+
+        byte[] pdf = generatePdf(citizens);
+
+        emailService.sendAttachment(
+                email,
+                "Citizen Report PDF",
+                "Please find the citizen report attached.",
+                pdf,
+                "CitizenReport.pdf"
+        );
     }
 }

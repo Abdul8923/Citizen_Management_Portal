@@ -2,6 +2,7 @@
 package in.ashokit.controller;
 
 import in.ashokit.binding.SearchRequest;
+import in.ashokit.entity.CitizenEntity;
 import in.ashokit.service.ReportServiceImpl;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -10,10 +11,16 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
+import java.util.Collections;
+import java.util.List;
+
 @Controller
 public class ReportController {
     // Contructor Injection
     private final ReportServiceImpl service;
+
+
     public ReportController(ReportServiceImpl service) {
         this.service = service;}
 
@@ -32,8 +39,15 @@ public class ReportController {
     // Search Citizens
     @GetMapping("/search")
     public String search(SearchRequest req, Model model) {
+        List<CitizenEntity> citizens = service.search(req);
         model.addAttribute("searchRequest", req);
-        model.addAttribute("citizens", service.search(req));
+        model.addAttribute("citizens",citizens );
+        model.addAttribute("planNames", service.getPlanNames());
+        model.addAttribute("planStatuses", service.getPlanStatuses());
+
+        if (citizens.isEmpty()) {
+            model.addAttribute("msg", "No Records Found!");
+        }
 
         loadDropdowns(model);
 

@@ -234,6 +234,7 @@
 
                         <input type="date"
                                name="startDate"
+
                                class="form-control"
                                value="${searchRequest.startDate}">
                     </div>
@@ -247,12 +248,19 @@
                         <input type="date"
                                name="endDate"
                                class="form-control"
+
                                value="${searchRequest.endDate}">
                     </div>
 
                 </div>
+<%--                No--%>
+                <c:if test="${not empty msg}">
+                    <h3 style="color:red; text-align:center;">
+                            ${msg}
+                    </h3>
 
-                <!-- BUTTONS -->
+
+                </c:if>                <!-- BUTTONS -->
                 <div class="mt-4 d-flex gap-2">
 
                     <button type="submit" class="btn btn-search">

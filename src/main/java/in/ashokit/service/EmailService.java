@@ -16,7 +16,7 @@ public class EmailService {
     private JavaMailSender mailSender;
 
     public void sendEmail(String to, String subject, String body) {
-
+         // Send With Attachment
         MimeMessage message = mailSender.createMimeMessage();
 
         try {

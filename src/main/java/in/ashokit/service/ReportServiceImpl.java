@@ -79,22 +79,15 @@ public class ReportServiceImpl implements ReportService {
     // Export PDF and send email
     @Override
     public boolean exportPdf(SearchRequest req, String email) {
-
         try {
             List<CitizenEntity> citizens = search(req);
-
             if (citizens.isEmpty()) {
                 return false;
             }
-            byte[] pdf = pdfGenerator.generatePdf(citizens);
-            emailService.sendAttachment(
-                    email,
-                    "Citizen Report PDF",
-                    "Please find the citizen report attached.",
-                    pdf,
-                    "CitizenReport.pdf"
-            );
+
+            pdfGenerator.generateAndSendPdf(citizens, email);
             return true;
+
         } catch (Exception e) {
             e.printStackTrace();
             return false;
@@ -110,14 +103,8 @@ public class ReportServiceImpl implements ReportService {
             if (citizens.isEmpty()) {
                 return false;
             }
-            byte[] excel = excelGenerator.generateExcel(citizens);
-            emailService.sendAttachment(
-                    email,
-                    "Citizen Report Excel",
-                    "Please find the citizen report attached.",
-                    excel,
-                    "CitizenReport.xlsx"
-            );
+
+            excelGenerator.generateAndSendExcel(citizens, email);
             return true;
 
         } catch (Exception e) {
@@ -125,6 +112,7 @@ public class ReportServiceImpl implements ReportService {
             return false;
         }
     }
+
     // Download Functionality
     @Override
     public byte[] downloadPdf(SearchRequest req) {

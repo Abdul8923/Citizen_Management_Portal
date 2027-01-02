@@ -2,15 +2,18 @@
 package in.ashokit.utils;
 
 import in.ashokit.entity.CitizenEntity;
+import in.ashokit.service.EmailService;
 import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.io.ByteArrayOutputStream;
 import java.util.List;
 @Component
 public class ExcelGenerator {
-
+    @Autowired
+    private EmailService emailService;
     public byte[] generateExcel(List<CitizenEntity> citizens) {
 
         try (Workbook workbook = new XSSFWorkbook();
@@ -65,5 +68,19 @@ public class ExcelGenerator {
         } catch (Exception e) {
             throw new RuntimeException("Excel generation failed", e);
         }
+    }
+    // Generate And send Excel
+    public void generateAndSendExcel(List<CitizenEntity> citizens, String email)
+            throws Exception {
+
+        byte[] excel = generateExcel(citizens);
+
+        emailService.sendAttachment(
+                email,
+                "Citizen Report Excel",
+                "Please find the citizen report attached.",
+                excel,
+                "CitizenReport.xlsx"
+        );
     }
 }
